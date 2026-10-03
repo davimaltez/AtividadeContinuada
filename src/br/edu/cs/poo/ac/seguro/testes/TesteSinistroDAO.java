@@ -67,7 +67,7 @@ public class TesteSinistroDAO extends TesteDAO {
     @Test
     public void teste06() {
         String numero = "55000000";
-        Sinistro seg = new Sinistro("TESTE6", null, LocalDateTime.now(), LocalDateTime.now(),
+        Sinistro seg = new Sinistro(numero, null, LocalDateTime.now(), LocalDateTime.now(),
                 "TESTE 6", new BigDecimal("1005.00"), TipoSinistro.COLISAO);
         cadastro.incluir(seg, numero);
         boolean ret = dao.incluir(seg);
