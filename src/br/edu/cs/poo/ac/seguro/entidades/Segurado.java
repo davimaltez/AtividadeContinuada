@@ -1,14 +1,14 @@
 package br.edu.cs.poo.ac.seguro.entidades;
 
 import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.Period;
-import java.io.Serializable;
 
-public class Segurado implements Serializable{
 
-	@Serial
+public abstract class Segurado implements Registro{
+
     private static final long serialVersionUID = 1L;
 
 	private String nome;
@@ -16,7 +16,8 @@ public class Segurado implements Serializable{
 	private LocalDate dataCriacao;
 	private BigDecimal bonus;
 	
-	
+	public abstract boolean isEmpresa();
+
 	public Segurado(String nome, Endereco endereco, LocalDate dataCriacao, BigDecimal bonus) {
 		this.nome = nome;
 		this.endereco = endereco;

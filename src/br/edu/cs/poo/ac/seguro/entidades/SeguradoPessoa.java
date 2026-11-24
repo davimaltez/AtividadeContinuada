@@ -5,14 +5,23 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.io.Serializable;
 
-public class SeguradoPessoa extends Segurado implements Serializable{
-	@Serial
+public class SeguradoPessoa extends Segurado implements Registro{
+
     private static final long serialVersionUID = 1L;
 
 	private String cpf;
 	private double renda;
-	
-	
+
+	@Override
+	public String getIdUnico(){
+		return cpf;
+	}
+
+	@Override
+	public boolean isEmpresa(){
+		return false;
+	}
+
 	public SeguradoPessoa(String nome, Endereco endereco, LocalDate dataNascimento, BigDecimal bonus, String cpf, double renda) {
 		super(nome, endereco, dataNascimento, bonus);
 		this.cpf = cpf;

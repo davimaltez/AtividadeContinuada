@@ -2,12 +2,22 @@ package br.edu.cs.poo.ac.seguro.entidades;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class SeguradoEmpresa extends Segurado{
+public class SeguradoEmpresa extends Segurado implements Registro{
 	
 	private String cnpj;
 	private double faturamento;
 	private boolean ehLocadoraDeVeiculos;
-	
+
+	@Override
+	public String getIdUnico(){
+		return cnpj;
+	}
+
+	@Override
+	public boolean isEmpresa(){
+		return true;
+	}
+
 	public SeguradoEmpresa(String nome, Endereco endereco, LocalDate dataAbertura, BigDecimal bonus, String cnpj, double faturamento, boolean ehLocadoraDeVeiculos) {
 		super(nome,endereco,dataAbertura,bonus);
 		this.cnpj = cnpj;

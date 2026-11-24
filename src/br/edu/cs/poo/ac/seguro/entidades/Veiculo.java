@@ -10,16 +10,16 @@ import java.io.Serializable;
 
 @AllArgsConstructor
 @Getter @Setter
-public class Veiculo implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 1L;
+public class Veiculo implements Registro {
 
     private String placa;
     private int ano;
-    private SeguradoEmpresa proprietarioEmpresa;
-    private SeguradoPessoa proprietarioPessoa;
     private CategoriaVeiculo categoria;
+    private Segurado propietario;
 
+    @Override
+    public String getIdUnico(){
+        return placa;
+    }
 
 }
