@@ -12,9 +12,8 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Setter
 @Getter
-public class Apolice implements Serializable {
+public class Apolice implements Registro {
 
-    @Serial
     private static final long serialVersionUID = 1L;
     private String numero;
     private Veiculo veiculo;
@@ -22,4 +21,8 @@ public class Apolice implements Serializable {
     private BigDecimal valorPremio;
     private BigDecimal valorMaximoSegurado;
 
+    @Override
+    public String getIdUnico(){
+        return numero;
+    }
 }

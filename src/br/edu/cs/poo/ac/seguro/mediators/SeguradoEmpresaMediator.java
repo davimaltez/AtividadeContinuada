@@ -7,7 +7,10 @@ public class SeguradoEmpresaMediator {
 
     private static SeguradoEmpresaMediator instancia = new SeguradoEmpresaMediator();
 
+
+    //Relação de Associação e SeguradoEmpresaMediator depende de seguradoMediator
     private SeguradoMediator seguradoMediator = SeguradoMediator.getInstancia();
+    //Relação de Associação e SeguradoEmpresaMediator depende de seguradoEmpresaDAO
     private SeguradoEmpresaDAO seguradoEmpresaDAO = new SeguradoEmpresaDAO();
 
     private SeguradoEmpresaMediator() {}

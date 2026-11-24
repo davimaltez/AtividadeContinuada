@@ -10,9 +10,8 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 @Getter @Setter
-public class Sinistro implements Serializable {
+public class Sinistro implements Registro {
 
-    @Serial
     private static final long serialVersionUID = 1L;
     private String numero;
     private Veiculo veiculo;
@@ -22,4 +21,9 @@ public class Sinistro implements Serializable {
     private BigDecimal valorSinistro;
     private TipoSinistro tipo;
 
+
+    @Override
+    public String getIdUnico(){
+        return numero;
+    }
 }   
