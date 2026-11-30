@@ -23,7 +23,7 @@ public class TesteSinistroDAO extends TesteDAO {
         String numero = "00000000";
         cadastro.incluir(new Sinistro(numero, null, LocalDateTime.now(), LocalDateTime.now(),
                 "TESTE 1", new BigDecimal("1000.00"), TipoSinistro.COLISAO),numero);
-        Sinistro seg = dao.buscar(numero);
+        Sinistro seg = (Sinistro) dao.buscar(numero);
         Assertions.assertNotNull(seg);
     }
     //Teste de Busca por registro inexistente
@@ -32,7 +32,7 @@ public class TesteSinistroDAO extends TesteDAO {
         String numero = "10000000";
         cadastro.incluir(new Sinistro(numero, null, LocalDateTime.now(), LocalDateTime.now(),
                 "TESTE 2", new BigDecimal("1001.00"), TipoSinistro.COLISAO),numero);
-        Sinistro seg = dao.buscar("11000000");
+        Sinistro seg = (Sinistro) dao.buscar("11000000");
         Assertions.assertNull(seg);
     }
     //Teste de Exclusão bem-sucedida
@@ -60,7 +60,7 @@ public class TesteSinistroDAO extends TesteDAO {
         boolean ret = dao.incluir(new Sinistro(numero, null, LocalDateTime.now(), LocalDateTime.now(),
                 "TESTE 5", new BigDecimal("1004.00"), TipoSinistro.COLISAO));
         Assertions.assertTrue(ret);
-        Sinistro seg = dao.buscar(numero);
+        Sinistro seg = (Sinistro) dao.buscar(numero);
         Assertions.assertNotNull(seg);
     }
     //Teste de Bloqueio de Duplicidade (Chave Repetida)
@@ -80,7 +80,7 @@ public class TesteSinistroDAO extends TesteDAO {
         boolean ret = dao.alterar(new Sinistro(numero, null, LocalDateTime.now(), LocalDateTime.now(),
                 "TESTE 7", new BigDecimal("1006.00"), TipoSinistro.COLISAO));
         Assertions.assertFalse(ret);
-        Sinistro seg = dao.buscar(numero);
+        Sinistro seg = (Sinistro) dao.buscar(numero);
         Assertions.assertNull(seg);
     }
 

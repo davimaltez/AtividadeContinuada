@@ -1,5 +1,4 @@
 package br.edu.cs.poo.ac.seguro.daos;
-import br.edu.cs.poo.ac.seguro.entidades.Registro;
 import br.edu.cs.poo.ac.seguro.entidades.SeguradoEmpresa;
 
 

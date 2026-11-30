@@ -4,9 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.AllArgsConstructor;
 
-import java.io.Serial;
 import java.math.BigDecimal;
-import java.io.Serializable;
+import java.time.LocalDate;
 
 
 @AllArgsConstructor
@@ -20,6 +19,8 @@ public class Apolice implements Registro {
     private BigDecimal valorFranquia;
     private BigDecimal valorPremio;
     private BigDecimal valorMaximoSegurado;
+    // Usado pelo SinistroMediator: a apolice vale por 1 ano a partir desta data
+    private LocalDate dataInicioVigencia;
 
     @Override
     public String getIdUnico(){

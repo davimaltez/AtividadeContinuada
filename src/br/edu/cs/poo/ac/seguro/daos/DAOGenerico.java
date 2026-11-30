@@ -56,13 +56,13 @@ public abstract class DAOGenerico {
         }
     }
 
-    public boolean excluir(Registro registro) {
+    public boolean excluir(String id) {
 
-        if(buscar(registro.getIdUnico()) == null) {
+        if(buscar(id) == null) {
             return false;
         }
         else{
-            cadastro.excluir(registro.getIdUnico());
+            cadastro.excluir(id);
             return true;
         }
     }
